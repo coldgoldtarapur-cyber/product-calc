@@ -1,70 +1,83 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>Calculator</title>
+  <meta charset="UTF-8">
+  <title>Product Calculator</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Open Sans font -->
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<style>
-  body {
-    font-family: 'Open Sans', Arial, sans-serif;
-    background: #fff;
-    color: #000;
-  }
-  .amount {
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 12px;
-  }
-  .label {
-    font-size: 14px;
-    margin-bottom: 6px;
-    font-weight: 600;
-  }
-  .qty {
-    width: 100px;
-    padding: 6px;
-    font-size: 16px;
-    margin-bottom: 14px;
-    border: 1px solid #cfcfcf;
-  }
-  .subtotal-row {
-    border-top: 1px solid #eee;
-    padding-top: 10px;
-    font-weight: 700;
-    display: flex;
-    justify-content: space-between;
-    max-width: 300px;
-  }
-</style>
+  <style>
+    body {
+      font-family: 'Open Sans', Arial, sans-serif;
+      background: #fff;
+      color: #000;
+      padding: 10px;
+    }
+
+    .amount {
+      font-size: 25px;
+      font-weight: 600;
+      margin-bottom: 40px;
+    }
+
+    .label {
+      font-size: 14px;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .qty {
+      width: 175px;
+      padding: 6px;
+      font-size: 16px;
+      margin-bottom: 15px;
+      border: 1px solid #cfcfcf;
+      border-radius: 3px;
+      font-family: 'Open Sans', Arial, sans-serif;
+    }
+
+    .subtotal-row {
+      border-top: 1px solid #eee;
+      padding-top: 20px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      max-width: 250px;
+    }
+  </style>
 </head>
 
 <body>
 
-<div class="amount">₹58,800.00</div>
+  <!-- Amount -->
+  <div class="amount">₹58,800.00</div>
 
-<div class="label">Quantity</div>
-<input type="number" id="qty" class="qty" value="1" min="1">
+  <!-- Quantity -->
+  <div class="label">Quantity</div>
+  <input type="number" id="qty" class="qty" value="1" min="1">
 
-<div class="subtotal-row">
-  <span>Subtotal</span>
-  <span id="subtotal">₹58,800.00</span>
-</div>
+  <!-- Subtotal -->
+  <div class="subtotal-row">
+    <span>Subtotal</span>
+    <span id="subtotal">₹58,800.00</span>
+  </div>
 
-<script>
-  const basePrice = 58800;
-  const qtyInput = document.getElementById("qty");
-  const subtotalEl = document.getElementById("subtotal");
+  <script>
+    const basePrice = 58800; // 👈 change price here
+    const qtyInput = document.getElementById("qty");
+    const subtotalEl = document.getElementById("subtotal");
 
-  function updateSubtotal() {
-    const qty = parseInt(qtyInput.value) || 1;
-    subtotalEl.textContent =
-      "₹" + (basePrice * qty).toLocaleString("en-IN") + ".00";
-  }
+    function updateSubtotal() {
+      const qty = parseInt(qtyInput.value) || 1;
+      const subtotal = basePrice * qty;
+      subtotalEl.textContent =
+        "₹" + subtotal.toLocaleString("en-IN") + ".00";
+    }
 
-  qtyInput.addEventListener("input", updateSubtotal);
-</script>
+    qtyInput.addEventListener("input", updateSubtotal);
+  </script>
 
 </body>
 </html>
